@@ -2,7 +2,6 @@
 #include <vector>
 using namespace std;
 
-// -------- Vehicle Class --------
 class Vehicle {
 protected:
     string plateNumber;
@@ -18,7 +17,6 @@ public:
     string getType() { return type; }
 };
 
-// -------- Derived Classes --------
 class Car : public Vehicle {
 public:
     Car(string plate) : Vehicle(plate, "Car") {}
@@ -29,7 +27,6 @@ public:
     Bike(string plate) : Vehicle(plate, "Bike") {}
 };
 
-// -------- Parking Slot --------
 class ParkingSlot {
     int slotNumber;
     bool occupied;
@@ -62,7 +59,6 @@ public:
     }
 };
 
-// -------- Parking Lot --------
 class ParkingLot {
     vector<ParkingSlot> slots;
 
@@ -77,11 +73,11 @@ public:
         for (auto &slot : slots) {
             if (!slot.isOccupied()) {
                 slot.parkVehicle(v);
-                cout << "✅ Vehicle parked successfully\n";
+                cout << " Vehicle parked successfully\n";
                 return;
             }
         }
-        cout << "❌ Parking Full!\n";
+        cout << " Parking Full!\n";
     }
 
     void remove() {
@@ -92,11 +88,11 @@ public:
         for (auto &slot : slots) {
             if (slot.isOccupied() && slot.getDetails().find(plate) != string::npos) {
                 slot.removeVehicle();
-                cout << "🚗 Vehicle removed\n";
+                cout << " Vehicle removed\n";
                 return;
             }
         }
-        cout << "❌ Vehicle not found\n";
+        cout << " Vehicle not found\n";
     }
 
     void display() {
@@ -107,9 +103,8 @@ public:
     }
 };
 
-// -------- Main --------
 int main() {
-    ParkingLot lot(5); // 5 slots
+    ParkingLot lot(5); 
 
     int choice;
     while (true) {
